@@ -1,0 +1,67 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/inter/wght-italic.css';
+
+/* Design tokens, resets and defaults */
+
+@layer base {
+  :root {
+    font-family: var(--font);
+    color: #493128;
+    background: #f5f0e8;
+    font-synthesis: none;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #f5f0e8;
+  }
+  button,
+  a {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+:root {
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --espresso: #493128;
+  --mocha: #68483d;
+  --taupe: #98796a;
+  --latte: #cbb19d;
+  --cream: #f5f0e8;
+  --white: #fcfaf6;
+  --ink: #282321;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--latte) transparent;
+}
+
+:root {
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter Variable', system-ui, 'Segoe UI', sans-serif;
+  --text-display: clamp(48px, 7vw, 104px);
+  --text-h2: clamp(36px, 4.4vw, 64px);
+  --text-body: 16px;
+  --text-ui: 14px;
+  --text-caption: 13px;
+  --text-label: 12px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-padding-top: 0;
+}

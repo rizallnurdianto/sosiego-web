@@ -1,0 +1,229 @@
+/* Shared pieces: buttons, section headings, reveal animation, typography scale */
+
+.landing {
+  overflow: clip;
+  background: var(--cream);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 17px 22px;
+  border: 1px solid var(--espresso);
+  background: var(--espresso);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--mocha);
+  transform: translateY(-1px);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 10vw;
+}
+
+.section-head.cream h2 {
+  color: var(--espresso);
+}
+
+.section-head.cream > p {
+  color: #765e54;
+}
+
+::selection {
+  color: var(--white);
+  background: var(--espresso);
+}
+
+.section-head h2 {
+  margin: 22px 0 0;
+  color: var(--white);
+  font-size: clamp(52px, 5.4vw, 80px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+
+.section-head > p {
+  margin: 0 0 8px;
+  max-width: 420px;
+  color: #d4c1b4;
+  line-height: 1.8;
+  font-size: 12px;
+  padding-left: 25px;
+  border-left: 1px solid #f5f0e82c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.button {
+  border-radius: 999px;
+}
+
+.landing {
+  padding: 10px;
+  background: #eceae7;
+}
+
+.landing main {
+  display: grid;
+  gap: 14px;
+}
+
+.landing main > section {
+  width: 100%;
+  border-radius: 20px;
+}
+
+@media (max-width: 700px) {
+  .landing {
+    padding: 7px;
+  }
+
+  .landing main {
+    gap: 8px;
+  }
+
+  .landing main > section {
+    border-radius: 15px;
+  }
+}
+
+.landing {
+  color: #302925;
+}
+
+.landing main {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.landing {
+  padding: 14px;
+}
+
+.landing main {
+  gap: 18px;
+}
+
+@media (max-width: 700px) {
+  .landing {
+    padding: 9px;
+  }
+
+  .landing main {
+    gap: 10px;
+  }
+}
+
+body,
+button,
+input {
+  font-family: var(--font);
+}
+
+@media (max-width: 700px) {
+  :root {
+    --text-display: clamp(42px, 12.5vw, 60px);
+    --text-h2: clamp(32px, 9vw, 42px);
+    --text-body: 15px;
+  }
+}
+
+.landing section[id] {
+  scroll-margin-top: 100px;
+}
+
+.reveal:not(.in) {
+  opacity: 0;
+}
+
+.reveal.in {
+  animation: reveal-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rd, 0s) backwards;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.button {
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.button:hover {
+  box-shadow: 0 12px 24px -12px #49312899;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal:not(.in) {
+    opacity: 1;
+  }
+
+  .reveal.in {
+    animation: none;
+  }
+}
+
+.landing {
+  padding: clamp(8px, 1.4vw, 20px);
+  padding-left: max(clamp(8px, 1.4vw, 20px), env(safe-area-inset-left));
+  padding-right: max(clamp(8px, 1.4vw, 20px), env(safe-area-inset-right));
+}
+
+@media (max-width: 380px) {
+  .landing {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
+
+@media (min-width: 1700px) {
+  .landing main {
+    max-width: 1680px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .landing section[id] {
+    scroll-margin-top: 16px;
+  }
+}
+
+@media (hover: none) {
+  .button:hover {
+    transform: none;
+  }
+}
