@@ -21,6 +21,7 @@ export const menu: MenuCategory[] = [
       { name: 'Biscoff', cold: 17 },
       { name: 'Butterscotch', cold: 17 },
       { name: 'Salted Caramel', cold: 17 },
+      { name: 'Golden Hours', cold: 17 },
     ],
   },
   {
