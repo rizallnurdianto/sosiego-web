@@ -33,17 +33,23 @@ export function Menu() {
           </button>
         ))}
       </div>
+      {/* Phones: one row with every category, so there is only one level to choose from. */}
       <div className="mn-cats" role="tablist" aria-label="Categories">
-        {categories.map((cat) => (
+        {menu.map((cat) => (
           <button
             key={cat.id}
             type="button"
             role="tab"
             aria-selected={cat.id === activeId}
             className={cat.id === activeId ? 'active' : ''}
-            onClick={() => setPickedCategory(cat.id)}
+            onClick={(e) => {
+              setGroup(cat.group)
+              setPickedCategory(cat.id)
+              e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+            }}
           >
-            {cat.title}
+            <img src={cat.image} alt="" width={36} height={36} loading="lazy" />
+            <span>{cat.title}</span>
           </button>
         ))}
       </div>
